@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Zero-parameter, self-calibrated optimal sampling schedules for few-step diffusion and Rectified Flow models."
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [
   {name = "Pranay Nitin Mane", email = "hello@stylomo.com"},
 ]
@@ -31,10 +31,10 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
@@ -56,6 +56,8 @@ spectral-schedules = "spectral_schedules.cli:main"
 
 [project.urls]
 Homepage = "https://stylomo.com"
+Repository = "https://github.com/pranay7863/spectral-schedules"
+Issues = "https://github.com/pranay7863/spectral-schedules/issues"
 Organization = "https://stylomo.com"
 
 [tool.setuptools.packages.find]

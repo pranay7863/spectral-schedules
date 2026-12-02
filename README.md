@@ -2,8 +2,9 @@
 
 **Zero-parameter, self-calibrated optimal sampling schedules for few-step Diffusion and Rectified Flow models.**
 
+[![CI](https://github.com/pranay7863/spectral-schedules/actions/workflows/ci.yml/badge.svg)](https://github.com/pranay7863/spectral-schedules/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Stylomo AI Technologies](https://img.shields.io/badge/Stylomo%20AI%20Technologies-Research-0072B2.svg)](https://stylomo.com)
 
 > **Official implementation** of *"Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"*  
@@ -180,7 +181,7 @@ If you find this theory or library helpful in your research or production pipeli
   author  = {Mane, Pranay Nitin},
   journal = {Stylomo AI Technologies Technical Report / Preprint},
   year    = {2026},
-  url     = {https://stylomo.com}
+  url     = {https://github.com/pranay7863/spectral-schedules}
 }
 ```
 
