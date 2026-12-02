@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spectral-schedules"
+version = "0.1.0"
+description = "Zero-parameter, self-calibrated optimal sampling schedules for few-step diffusion and Rectified Flow models."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Pranay Nitin Mane", email = "hello@stylomo.com"},
+]
+maintainers = [
+  {name = "Stylomo AI Technologies Private Limited", email = "hello@stylomo.com"},
+]
+keywords = [
+  "diffusion-models",
+  "rectified-flow",
+  "flow-matching",
+  "sampling-schedules",
+  "edm",
+  "sdxl",
+  "generative-ai",
+  "ode-solvers",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.21",
+  "scipy>=1.8",
+]
+
+[project.optional-dependencies]
+diffusers = [
+  "torch>=2.0",
+  "diffusers>=0.27",
+]
+dev = [
+  "pytest>=7.0",
+]
+
+[project.scripts]
+spectral-schedules = "spectral_schedules.cli:main"
+
+[project.urls]
+Homepage = "https://stylomo.com"
+Organization = "https://stylomo.com"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
