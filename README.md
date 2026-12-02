@@ -7,7 +7,7 @@
 [![Stylomo AI Technologies](https://img.shields.io/badge/Stylomo%20AI%20Technologies-Research-0072B2.svg)](https://stylomo.com)
 
 > **Official implementation** of *"Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"*  
-> **Author:** Pranay Nitin Mane — **Stylomo AI Technologies Private Limited** ([stylomo.com](https://stylomo.com) · `hello@stylomo.com`)
+> **Author:** Pranay Nitin Mane - **Stylomo AI Technologies Private Limited** ([stylomo.com](https://stylomo.com) · `hello@stylomo.com`)
 
 ---
 
