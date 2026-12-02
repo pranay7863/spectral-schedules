@@ -104,9 +104,9 @@ taus_free = spectral_rf_timesteps(N=4, eigvals=eigvals, free_step=True)
 ### 4. ComfyUI Custom Node Pack (1-Click Drop-In)
 
 Copy [`comfyui/ComfyUI_SpectralSchedules`](comfyui/ComfyUI_SpectralSchedules) directly into `ComfyUI/custom_nodes/` — works standalone with zero extra installs and adds three nodes under **`sampling/custom_sampling/sigmas`**:
-- **`Spectral Karras Scheduler (Diffusion)`** — drop-in replacement for `KarrasScheduler` / `AlignYourStepsScheduler` (supports `2nd-order` Heun/DPM++ and `1st-order` Euler, auto-reads model `sigma_min`/`sigma_max`, and supports `denoise < 1.0`).
-- **`Spectral Rectified Flow Scheduler (Flux / SD3)`** — supports both standard `tau_N = 1.0` and Theorem 1' Free-Step `tau_N* < 1.0`.
-- **`Spectral Spectrum Calibrator (Zero-Data)`** — feed `4–32` generated `LATENT`s once for exact per-LoRA / custom-resolution calibration in `< 0.1s`.
+- **`Spectral Karras Scheduler (Diffusion)`** - drop-in replacement for `KarrasScheduler` / `AlignYourStepsScheduler` (supports `2nd-order` Heun/DPM++ and `1st-order` Euler, auto-reads model `sigma_min`/`sigma_max`, and supports `denoise < 1.0`).
+- **`Spectral Rectified Flow Scheduler (Flux / SD3)`** - supports both standard `tau_N = 1.0` and Theorem 1' Free-Step `tau_N* < 1.0`.
+- **`Spectral Spectrum Calibrator (Zero-Data)`** - feed `4–32` generated `LATENT`s once for exact per-LoRA / custom-resolution calibration in `< 0.1s`.
 
 ---
 
