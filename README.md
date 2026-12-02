@@ -3,11 +3,12 @@
 **Zero-parameter, self-calibrated optimal sampling schedules for few-step Diffusion and Rectified Flow models.**
 
 [![CI](https://github.com/pranay7863/spectral-schedules/actions/workflows/ci.yml/badge.svg)](https://github.com/pranay7863/spectral-schedules/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24743545.svg)](https://doi.org/10.5281/zenodo.24743545)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Stylomo AI Technologies](https://img.shields.io/badge/Stylomo%20AI%20Technologies-Research-0072B2.svg)](https://stylomo.com)
 
-> **Official implementation** of *"Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"*  
+> **Official implementation** of [*"Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"*](https://doi.org/10.5281/zenodo.24743545) (DOI: [`10.5281/zenodo.24743545`](https://doi.org/10.5281/zenodo.24743545))  
 > **Author:** Pranay Nitin Mane - **Stylomo AI Technologies Private Limited** ([stylomo.com](https://stylomo.com) · `hello@stylomo.com`)
 
 ---
@@ -176,12 +177,15 @@ python examples/quickstart_self_calibrated.py
 If you find this theory or library helpful in your research or production pipelines, please cite:
 
 ```bibtex
-@article{mane2026spectral,
-  title   = {Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow},
-  author  = {Mane, Pranay Nitin},
-  journal = {Stylomo AI Technologies Technical Report / Preprint},
-  year    = {2026},
-  url     = {https://github.com/pranay7863/spectral-schedules}
+@misc{mane2026spectral,
+  title     = {Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow},
+  author    = {Mane, Pranay Nitin},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24743545},
+  url       = {https://doi.org/10.5281/zenodo.24743545},
+  note      = {Stylomo AI Technologies Private Limited. Code: https://github.com/pranay7863/spectral-schedules}
 }
 ```
 
