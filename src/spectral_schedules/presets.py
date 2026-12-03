@@ -90,6 +90,18 @@ PRESETS: Dict[str, SpectralPreset] = {
         smax_cap=None,
         default_mode="rf",
     ),
+    "lumina2_1024": SpectralPreset(
+        name="lumina2_1024",
+        description="Lumina-Image-2.0 1024x1024 16-ch Flow DiT latents (16x128x128, measured A100)",
+        d=16 * 128 * 128,
+        sigma_data=0.8157,
+        sqrt_lam1=262.82,
+        gamma=1.250,
+        smin_floor=1e-4,
+        smax_cap=None,
+        default_mode="rf",
+        calibrated_empirically=True,
+    ),
     "flux_1024_prior": SpectralPreset(
         name="flux_1024_prior",
         description="Analytical prior for 16-ch 1024x1024 Flow latents (16x128x128; self-calibrate for exact LoRAs)",

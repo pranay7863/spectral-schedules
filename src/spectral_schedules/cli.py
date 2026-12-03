@@ -14,6 +14,7 @@ from typing import List, Optional
 
 import numpy as np
 
+from .cfg import cfg_spectrum_from_preset, estimate_cfg_spectrum_single_batch, spectral_cfg_weights
 from .core import (
     estimate_energy_gamma,
     estimate_spectrum_from_samples,
@@ -55,6 +56,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--smin", type=float, default=None, help="Optional lower clamp for sigma_1.")
     p.add_argument("--smax", type=float, default=None, help="Optional upper clamp for sigma_N.")
     p.add_argument("--append-zero", action="store_true", help="Append terminal 0.0 to descending schedule.")
+    p.add_argument("--cfg-scale", type=float, default=None, help="Optional target CFG scale (emits Theorem 1-4 per-step dynamic CFG weights).")
+    p.add_argument("--cfg-norm", choices=["peak", "mean"], default="peak", help="CFG normalization mode (default: peak).")
     p.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON output.")
     return p
 
@@ -125,6 +128,32 @@ def main(argv: Optional[List[str]] = None) -> int:
         unit: [float(x) for x in grid],
     }
 
+    if args.cfg_scale is not None:
+        spec_cfg = estimate_cfg_spectrum_single_batch(arr) if args.npy is not None else cfg_spectrum_from_preset(args.preset)
+        grid_no_zero = grid[:-1] if args.append_zero else grid
+        if args.mode == "diffusion":
+            ve_sigs = grid_no_zero
+            solver_cfg = "heun_alg1" if args.order == 2 else "euler"
+            is_rf_t1 = False
+        else:
+            ve_sigs = np.where(grid_no_zero < 0.99999, grid_no_zero / np.maximum(1.0 - grid_no_zero, 1e-6), np.inf)
+            solver_cfg = "rf"
+            is_rf_t1 = bool(grid_no_zero[0] >= 0.9999)
+        ws = spectral_cfg_weights(
+            ve_sigs,
+            spec_cfg["lam_c"],
+            spec_cfg["lam_u"],
+            spec_cfg["delta_sq"],
+            w_scale=float(args.cfg_scale),
+            solver=solver_cfg,
+            normalization=args.cfg_norm,
+            is_rf_t1=is_rf_t1,
+        )
+        payload["cfg_scale"] = float(args.cfg_scale)
+        payload["cfg_norm"] = args.cfg_norm
+        payload["thm4_peak_sigma"] = float(spec_cfg["thm4_peak_sigma_rho7"])
+        payload["cfg_weights"] = [float(w) for w in ws]
+
     if args.as_json:
         print(json.dumps(payload, indent=2))
     else:
@@ -132,6 +161,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"Spectrum   : d={d}, sigma_data={payload['sigma_data']:.4f}, sqrt(lam1)={payload['sqrt_lam1']:.3f}, gamma85={gamma85:.3f}")
         print(f"Mode/Order : {args.mode} | N={args.steps} | order q={args.order} | Thm 4 rho*={rho_thm4:.2f}")
         print(f"{unit.capitalize():10s} : {[round(v, 5) for v in payload[unit]]}")
+        if "cfg_weights" in payload:
+            print(f"CFG Peak   : Thm 4 sigma*={payload['thm4_peak_sigma']:.3f} | norm={payload['cfg_norm']} | w_scale={payload['cfg_scale']}")
+            print(f"CFG ws     : {[round(v, 3) for v in payload['cfg_weights']]}")
     return 0
 
 

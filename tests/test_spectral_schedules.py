@@ -287,6 +287,7 @@ def test_comfyui_custom_nodes_end_to_end():
         "SpectralSpectrumCalibrator",
         "SpectralKarrasScheduler",
         "SpectralRectifiedFlowScheduler",
+        "SpectralDynamicCFGPatcher",
     }
 
     # 1. Calibrate from a mock ComfyUI LATENT dict

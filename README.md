@@ -158,6 +158,46 @@ All results below are **100% zero-data, zero-training, and zero-hyperparameter**
 
 ---
 
+## New in `v0.2.0`: Zero-Parameter Joint Spectral Classifier-Free Guidance (CFG)
+
+`v0.2.0` adds our **Exact Finite-$N$ Spectral CFG Scheduler `(sigma_k*, w_k*)`** for Diffusion and Frontier Flow Matching DiTs (`SDXL 1.0`, `Alpha-VLLM/Lumina-Image-2.0`, `FLUX`, `SD3.5`, `EDM`), including:
+- **Resolution-adaptive bell-shaped CFG** peaking automatically at $\sigma_{\text{peak}}^* = \sqrt{\lambda_{\text{sem}} / (\rho - 1)}$ (solving the high-resolution breakdown of hardcoded windows like LIG `[0.28, 2.9]` and fixed-VP DG-CFG `arXiv:2607.19725`).
+- **Automatic Theorem 1–3 stability protection & 15–35% NFE savings:** shuts off CFG (`w = 1.0`) on few-step Heun endpoints and Rectified Flow `t = 1` step-1, skipping unconditional forward passes cleanly.
+- **Benjamini–Hochberg FDR ANOVA screening (`fdr_alpha=0.05`)** for zero-data paired-prompt calibration in `< 0.4s` CPU (even on `262,144D` Lumina-2 latents!).
+- **New ComfyUI Node:** `SpectralDynamicCFGPatcher` (patches any ComfyUI `MODEL` via `set_model_sampler_cfg_function`).
+
+```python
+from spectral_schedules import spectral_cfg_from_preset
+
+# Verified A100 presets: "sdxl_1024", "lumina2_1024", "cifar10_32", "imagenet_64", "flux_1024_prior"
+sigmas, ws_sdxl = spectral_cfg_from_preset("sdxl_1024", N=6, w_scale=7.5, order=2)
+taus, ws_lumina = spectral_cfg_from_preset("lumina2_1024", N=6, w_scale=5.0, mode="rf")
+```
+
+```bash
+# CLI joint schedule + dynamic CFG weights
+spectral-schedules --preset lumina2_1024 --mode rf --steps 6 --cfg-scale 5.0
+spectral-schedules --preset sdxl_1024 --steps 6 --order 2 --cfg-scale 7.5 --json
+```
+
+<p align="center">
+  <img src="docs/assets/fig5_cfg_edm_cifar10_m10000.png" width="100%" alt="Official EDM CIFAR-10 True CFG M=10,000 FID and visual comparison"/>
+</p>
+
+<p align="center">
+  <img src="docs/assets/fig6_cfg_lumina2_flow_dit.png" width="100%" alt="Lumina-Image-2.0 2.6B Flow Matching DiT 1024x1024 benchmark"/>
+</p>
+
+| Benchmark (`A100-40GB`) | Constant CFG | LIG (`2404`) | DG-CFG (`2607`) | **OURS Spectral CFG** |
+| :--- | :---: | :---: | :---: | :---: |
+| **EDM CIFAR-10 (`M=10k`, Heun `N=4, w=3`)** | `415.35` (14 NFE) | `26.96` (9 NFE) | `26.49` (14 NFE) | **`12.49`** (**11 NFE**, **`33.3×` vs EDM**, **`2.12×` vs DG**) |
+| **EDM CIFAR-10 (`M=10k`, Heun `N=4, w=5`)** | `665.82` (16/16 NaN) | `92.85` (2/16 NaN) | `110.23` (fried) | **`23.42`** (**11 NFE**, **16/16 crisp**, **`4.71×` vs DG**) |
+| **EDM CIFAR-10 (`M=10k`, Heun `N=6, w=5`)** | `422.01` (22 NFE) | `11.73` (13 NFE) | `16.09` (22 NFE) | **`9.85`** (**19 NFE**, **`42.8×` vs EDM**, **#1 overall**) |
+| **Lumina-Image-2.0 (`2.6B`, `N=6, w=5`)** | `11.26 dB`, `18.9%` clip | `15.48 dB` (misses 5/6) | `15.69 dB` (peaks last) | **`17.24 dB`** (`+6.0 dB`), **`0.75%` clip (`25×` lower!)** |
+| **Lumina-Image-2.0 (`2.6B`, `N=8, w=9`)** | `10.13 dB`, `25.0%` clip | `15.33 dB`, LPIPS `0.507` | `15.75 dB`, LPIPS `0.466` | **`16.65 dB`, LPIPS `0.368`, CLIP `0.3806` (#1 ALL 3!)** |
+
+---
+
 ## Honest Limitations
 
 - **Learned per-checkpoint schedules vs. zero-parameter theory:** On 10-NFE CIFAR-10 `DPM-Solver++ 2M` (`4.64` vs `2.98` FID) and 10-NFE `VE Euler` (`13.67` vs `10.73` FID), our zero-parameter formula outperforms both `EDM` (`5.72` / `19.36`) and `LogLinear` (`6.46` / `20.13`), while hours of neural KLUB optimization (AYS) can capture nonlinear score curvature beyond second-order covariance.

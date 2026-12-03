@@ -7,6 +7,15 @@ and Rectified Flow models.
 Developed by Stylomo AI Technologies Private Limited (https://stylomo.com).
 """
 
+from .cfg import (
+    cfg_spectrum_from_preset,
+    estimate_cfg_spectrum_single_batch,
+    estimate_paired_cfg_spectra,
+    euler_cfg_flip_threshold,
+    joint_spectral_cfg_schedule,
+    spectral_cfg_from_preset,
+    spectral_cfg_weights,
+)
 from .core import (
     dpmpp_2m_step_edm,
     estimate_energy_gamma,
@@ -33,7 +42,7 @@ from .presets import (
     spectral_sigmas_from_preset,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -46,6 +55,13 @@ __all__ = [
     "spectral_karras_sigmas",
     "spectral_rf_timesteps",
     "dpmpp_2m_step_edm",
+    "euler_cfg_flip_threshold",
+    "estimate_paired_cfg_spectra",
+    "estimate_cfg_spectrum_single_batch",
+    "cfg_spectrum_from_preset",
+    "spectral_cfg_weights",
+    "joint_spectral_cfg_schedule",
+    "spectral_cfg_from_preset",
     "get_diffusers_sigmas",
     "configure_diffusers_scheduler",
     "get_rectified_flow_timesteps",
