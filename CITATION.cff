@@ -1,29 +1,31 @@
 cff-version: 1.2.0
-message: "If you use spectral-schedules or cite our theory, please cite the paper below."
-title: "Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"
+message: "If you use spectral-schedules or cite our sampling/CFG theory, please cite the papers below."
+title: "spectral-schedules: Exact Finite-N Spectral Sampling & Classifier-Free Guidance Schedules"
 type: software
 authors:
   - family-names: "Mane"
     given-names: "Pranay Nitin"
     affiliation: "Stylomo AI Technologies Private Limited"
     email: "hello@stylomo.com"
-version: "0.1.0"
-date-released: "2026-12-02"
+version: "0.2.0"
+date-released: "2026-12-03"
 license: "MIT"
-doi: "10.5281/zenodo.24743545"
-url: "https://doi.org/10.5281/zenodo.24743545"
+doi: "10.5281/zenodo.24782468"
+url: "https://doi.org/10.5281/zenodo.24782468"
 repository-code: "https://github.com/pranay7863/spectral-schedules"
 keywords:
   - diffusion-models
+  - classifier-free-guidance
   - rectified-flow
   - flow-matching
   - sampling-schedules
   - ode-solvers
   - sdxl
+  - lumina-image-2
   - comfyui
 preferred-citation:
   type: generic
-  title: "Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"
+  title: "Exact Finite-N Spectral Theory of Classifier-Free Guidance and Zero-Parameter Joint Schedules for Diffusion and Rectified Flow Transformers"
   authors:
     - family-names: "Mane"
       given-names: "Pranay Nitin"
@@ -32,5 +34,18 @@ preferred-citation:
   month: 12
   publisher:
     name: "Zenodo"
-  doi: "10.5281/zenodo.24743545"
-  url: "https://doi.org/10.5281/zenodo.24743545"
+  doi: "10.5281/zenodo.24782468"
+  url: "https://doi.org/10.5281/zenodo.24782468"
+references:
+  - type: generic
+    title: "Exact Finite-N Spectral Discretization Theory and Zero-Parameter Optimal Schedules for Few-Step Diffusion and Rectified Flow"
+    authors:
+      - family-names: "Mane"
+        given-names: "Pranay Nitin"
+        affiliation: "Stylomo AI Technologies Private Limited"
+    year: 2026
+    month: 12
+    publisher:
+      name: "Zenodo"
+    doi: "10.5281/zenodo.24743545"
+    url: "https://doi.org/10.5281/zenodo.24743545"

@@ -56,7 +56,8 @@ spectral-schedules = "spectral_schedules.cli:main"
 
 [project.urls]
 Homepage = "https://stylomo.com"
-Paper = "https://doi.org/10.5281/zenodo.24743545"
+"Paper 1 (Sampling)" = "https://doi.org/10.5281/zenodo.24743545"
+"Paper 2 (CFG)" = "https://doi.org/10.5281/zenodo.24782468"
 Repository = "https://github.com/pranay7863/spectral-schedules"
 Issues = "https://github.com/pranay7863/spectral-schedules/issues"
 Organization = "https://stylomo.com"
